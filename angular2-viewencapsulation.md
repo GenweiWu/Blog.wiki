@@ -18,3 +18,18 @@
 
 **==> 从测试结果看来，使用默认的即可**
 
+## 注意
+1. 如果部分页面是jquery生成的组件内容，那么可能出现问题(比如使用Emulated无法在插件自己拼接的代码里生成)
+```html
+<div _ngcontent-c4="" class="ztree assetsTree" id="treeBody2">    <==这里生成的是加了`_ngcontent-c4`的
+  <li>...                                                       <== 组件自己拼接的没有对应的标识
+```
+
+## 参考
+1. View Encapsulation的种类  
+- ViewEncapsulation.None  
+  没有Shadow Dom，样式没有封装，全局可以使用。
+- ViewEncapsulation.Emulated  
+  angular2的默认值，模仿 Shadow Dom，通过在标签上增加标识，来固定样式的作用域。
+- ViewEncapsulation.Native  
+  使用原生的Shadow Dom。
