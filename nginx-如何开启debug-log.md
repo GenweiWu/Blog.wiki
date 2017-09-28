@@ -13,7 +13,7 @@
             index  index.html index.htm;
         }
         location = /helloworld {
-                return 602;     //<==看这里，通过配置不常见的状态码来测试是否匹配到预期的location
+                return 602;    //<==通过配置不常见的状态码来测试是否匹配到预期的location
         }
 ...
 ```
