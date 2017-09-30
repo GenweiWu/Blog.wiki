@@ -43,8 +43,9 @@
                 </div>`
 ```
 
-那么对应的get和set方法如下：
-你在界面上输入的时候，会触发对应的set方法，界面上内容回显的时候会调用get方法。
+那么对应的get和set方法如下：  
+
+1、你在界面上输入的时候，会触发对应的set方法，界面上内容回显的时候会调用get方法。
 
 ```ts
  // get accessor
@@ -72,6 +73,33 @@
             this.onChangeCallback(v);
         }
     }
+```
+
+2、发现下面的场景也会触发对应的set方法
+```ts
+export class CustomCounterComponent {
+
+    counterValue = 0;
+    @Output() counter11Change = new EventEmitter();
+  
+    @Input()
+    get counter11() { 
+        return this.counterValue;
+    }
+
+    set counter11(val) {
+        this.counterValue = val;
+        this.counter11Change.emit(this.counterValue);
+    }
+
+    decrement() {
+        this.counter11--;    // <==这里的修改也会触发set方法!!!
+    }
+
+    increment() {
+        this.counter11++;    // <==这里的修改也会触发set方法!!!
+    }
+}
 ```
 
 
