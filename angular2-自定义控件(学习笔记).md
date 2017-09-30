@@ -31,16 +31,16 @@
 ## get和set方法
 实现自定义控件的时候,我们会在html绑定一些属性，比如`value1`,`value2`.
 ```html
- template: `<div class="form-group">
-                    <label><ng-content></ng-content>
-                        <input [(ngModel)]="value1"  
-                                class="form-control" 
-                                (blur)="onBlur()" >
-                         <input [(ngModel)]="value2"  
-                                class="form-control" 
-                                (blur)="onBlur()" >
-                    </label>
-                </div>`
+template: `<div class="form-group">
+				<label><ng-content></ng-content>
+					<input [(ngModel)]="value1"  
+							class="form-control" 
+							(blur)="onBlur()" >
+					 <input [(ngModel)]="value2"  
+							class="form-control" 
+							(blur)="onBlur()" >
+				</label>
+			</div>`
 ```
 
 那么对应的get和set方法如下：  
@@ -48,7 +48,7 @@
 1、你在界面上输入的时候，会触发对应的set方法，界面上内容回显的时候会调用get方法。
 
 ```ts
- // get accessor
+    // get accessor
     get value1(): any {
         return this.innerValue;
     };
@@ -101,6 +101,30 @@ export class CustomCounterComponent {
     }
 }
 ```
+
+## ngModel绑定后，在ts中读取的变量是字符串还是个自定义对象，是什么决定的？
+
+当前的理解如下：
+1. 继承`ControlValueAccessor`接口时，有一个`registerOnChange`方法。  
+**我的理解是，这个接口会被特定的底层方法调用，我们通过这个方法注入一个底层方法，就可以在后面手动调用这个方法，来同步ngModel的改变**
+```ts
+registerOnChange(fn: any) {
+	this.onChangeCallback = fn;
+}
+```
+
+2. 在后续改动值的时候，手动调用下上面注入的方法。  
+比如：
+```ts
+set value(v: any) {
+	if (v !== this.innerValue) {
+		this.innerValue = v;
+		this.onChangeCallback(v);      // <==这里手动调用下，同时这里传入的参数也决定了ngModel的值
+		this.dateTimeStr = this.getTitle(this.value);
+	}
+}
+```
+
 
 
 
