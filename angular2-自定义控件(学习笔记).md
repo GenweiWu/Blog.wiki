@@ -117,11 +117,11 @@ registerOnChange(fn: any) {
 比如：
 ```ts
 set value(v: any) {
-	if (v !== this.innerValue) {
-		this.innerValue = v;
-		this.onChangeCallback(v);      // <==这里手动调用下，同时这里传入的参数也决定了ngModel的值
-		this.dateTimeStr = this.getTitle(this.value);
-	}
+    if (v !== this.innerValue) {
+      this.innerValue = v;
+      this.onChangeCallback(v);      // <==这里手动调用下，同时这里传入的参数也决定了ngModel的值
+      this.dateTimeStr = this.getTitle(this.value);
+    }
 }
 ```
 
