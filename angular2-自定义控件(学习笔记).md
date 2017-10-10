@@ -1,4 +1,4 @@
-## 如何支持ngModel绑定?
+## 一、如何支持ngModel绑定?
 
 需要实现`ControlValueAccessor`接口，对应四个方法
 ```ts
@@ -28,7 +28,7 @@
 其中的`writeValue`方法，会在你通过ngModel设置值的时候，触发`writeValue`方法。  
 入参就是ngModel绑定传递来的值，无论是字符串，还是动态变量的值。
 
-## get和set方法
+## 二、get和set方法
 实现自定义控件的时候,我们会在html绑定一些属性，比如`value1`,`value2`.
 ```html
 template: `<div class="form-group">
@@ -102,7 +102,7 @@ export class CustomCounterComponent {
 }
 ```
 
-## ngModel绑定后，在ts中读取的变量是字符串还是个自定义对象，是什么决定的？
+## 三、ngModel绑定后，在ts中读取的变量是字符串还是个自定义对象，是什么决定的？
 
 当前的理解如下：
 1. 继承`ControlValueAccessor`接口时，有一个`registerOnChange`方法。  
