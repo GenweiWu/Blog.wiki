@@ -25,6 +25,14 @@
   <li>...                                                       <== 组件自己拼接的没有对应的标识
 ```
 
+## 如何覆盖封装好的组件的样式呢？
+一般来说，你做不到这点，即你的样式只会影响当前html内容，但是不包括html中的子组件，子组件的样式由它自己决定。
+
+但是当前有一个穿刺样式的办法，关键字`::ng-deep`
+参考
+- https://angular.cn/guide/component-styles
+- https://github.com/primefaces/primeng/issues/558
+
 ## 参考
 1. View Encapsulation的种类  
 - ViewEncapsulation.None  
