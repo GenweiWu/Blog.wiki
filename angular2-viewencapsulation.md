@@ -41,3 +41,8 @@
   angular2的默认值，模仿 Shadow Dom，通过在标签上增加标识，来固定样式的作用域。
 - ViewEncapsulation.Native  
   使用原生的Shadow Dom。
+
+2. 和全局样式的关系
+- native，原生，样式不进不出，不能作用于当前组件之外，同时其它组件不能作用于当前组件，主要是指全局样式
+- emulated，仿真（默认），样式不能出，全局样式能进来。
+- none ，样式能进能出。
